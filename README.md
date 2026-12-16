@@ -2,7 +2,7 @@
 
 9 of 41 drinks are Stars, but the high-margin Puzzles earn even more. A Large earns $0.48 more margin per cup, and a drink visit that adds a bakery item is worth $9.18 instead of $5.29.
 
-![Menu Matrix](images/01_menu_matrix.png)
+![Menu Matrix](01_menu_matrix.png)
 
 ## Context
 Maven Roasters, a coffee chain with 3 stores in New York, is reprinting its menu board for the second half of the year. The owner wants to know which items earn their place, which need a new price or a better spot, which could go, and which combos are worth offering. Period analyzed: Jan – Jun 2023.
@@ -28,7 +28,7 @@ Business questions:
 ## Model
 Star schema: FactSales (1 row = 1 sales line, with an estimated Visit Key) and 4 dimensions (DimDate, DimHour, DimProduct and DimStore), with one-to-many relationships in a single direction. Four disconnected tables drive the controls: Menu Class, Pop Method (popularity rule), Pair Bakery and Cost Change (what-if). 32 DAX measures, including menu mix %, a median or classic 70% popularity threshold, a unit-weighted margin threshold, class and class color, basket measures and pair lift.
 
-![Model](images/04_model.png)
+![Model](04_model.png)
 
 ## Findings (drinks, median rule, assumed costs)
 - Popularity: every drink sells between 3,262 and 4,708 units, so the classic 70% rule calls all 41 drinks popular. The median rule gives a useful split: 9 Stars, 12 Plowhorses, 11 Puzzles, 9 Dogs.
@@ -52,9 +52,9 @@ Star schema: FactSales (1 row = 1 sales line, with an estimated Visit Key) and 4
 | Actions & Sizes | Star margin, Large share, Large vs Regular, an action for every item, margin per cup by size and size mix by drink type |
 | Pairings & Baskets | Visit cards, drink type × bakery type heatmap, pairs above chance and attach rate by hour and store |
 
-![Actions & Sizes](images/02_actions_sizes.png)
+![Actions & Sizes](02_actions_sizes.png)
 
-![Pairings & Baskets](images/03_pairings.png)
+![Pairings & Baskets](03_pairings.png)
 
 ## Files
 - `Maven_Menu_Engineering.pbix`: the report.
